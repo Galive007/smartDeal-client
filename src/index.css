@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default;
+}
+
+.gradient-text {
+  background: linear-gradient(125deg, #632EE3 5.68%, #9F62F2 88.38%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+
+.gradient-animate-btn {
+  position: relative;
+  padding: 12px 28px;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 16px;
+  color: white;
+  background: linear-gradient(125deg, #632EE3 5.68%, #9F62F2 88.38%);
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.4s ease;
+  background-image: 
+    linear-gradient(125deg, #632EE3 5.68%, #9F62F2 88.38%), /* button fill */
+    linear-gradient(125deg, #632EE3 5.68%, #9F62F2 88.38%); /* border gradient */
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+/* Hover: gradient border + animated gradient text */
+.gradient-animate-btn:hover {
+  background: white;
+  background-image: linear-gradient(125deg, #632EE3, #9F62F2, #632EE3);
+  background-size: 200% auto;
+  color: transparent;
+  background-clip: text, border-box;
+  -webkit-background-clip: text, border-box;
+  -webkit-text-fill-color: transparent;
+  border: 2px solid transparent;
+  animation: shimmer 1.5s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* .gradient-animate-btn {
+  background: linear-gradient(125deg, #632EE3 5.68%, #9F62F2 88.38%);
+  color: white;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.4s ease;
+} */
+
+/* .gradient-animate-btn:hover {
+  background: white;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(125deg, #632EE3, #9F62F2, #632EE3);
+  background-size: 200% auto;
+  animation: shimmer 1.5s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+} */
+
+/* .gradient-btn {
+  background: linear-gradient(125deg, #632EE3 5.68%, #9F62F2 88.38%);
+  color: white;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.gradient-btn:hover {
+  opacity: 0.9;
+  background: #fff;
+
+} */
