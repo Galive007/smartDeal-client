@@ -7,19 +7,23 @@ import Swal from 'sweetalert2';
 const MyBids = () => {
     const { user } = use(AuthContext)
     const [bids, setBids] = useState([])
-
+    // console.log(user.accessToken);
+    
 
     useEffect(() => {
         if (user?.email) {
-            fetch(`http://localhost:3000/bids?email=${user.email}`)
-
+            fetch(`http://localhost:3000/bids?email=${user.email}`,{
+                headers:{
+                    authorization:`bearer ${user.accessToken}`
+                }
+            })
                 .then(res => res.json())
                 .then(data => {
-                    console.log('data paichi', data);
+                    // console.log('data paichi', data);
                     setBids(data)
                 })
         }
-    }, [user?.email])
+    }, [user])
 
     // Example: handle remove action
     const handleRemove = (id) => {
@@ -57,7 +61,7 @@ const MyBids = () => {
     return (
         <div>
             <MyContainer>
-                <h1>{bids.length}</h1>
+                <h1 className='text-center text-2xl font-bold'>My Bids: <span className='gradient-text'>{bids.length}</span></h1>
                 <div className="overflow-x-auto rounded-md mt-6">
                     <table className="min-w-full text-sm text-left">
                         <thead className="bg-gray-100 text-gray-700">
