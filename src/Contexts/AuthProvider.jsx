@@ -39,6 +39,23 @@ const AuthProvider = ({children}) => {
     useEffect(()=>{
         const unsubscribe=onAuthStateChanged(auth,(currentUser)=>{
             setUser(currentUser)
+            // console.log(currentUser);
+            
+            const loggedUser={email:currentUser.email}
+            if(currentUser){
+                fetch('http://localhost:3000/getToken',{
+                    method:'POST',
+                    headers:{'content-type':'application/json'},
+                    body: JSON.stringify(loggedUser)
+                })
+                .then(res=>res.json())
+                .then(data=>{
+                    // console.log('after getting token',data);
+                    localStorage.setItem('token',data.token)
+                })
+            }else{
+                localStorage.removeItem('token')
+            }
             setLoading(false)
         })
         return ()=>{

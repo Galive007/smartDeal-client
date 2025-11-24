@@ -18,6 +18,7 @@ import PrivateRoute from './Contexts/PrivateRoute.jsx';
 import ProductsDetails from './Components/ProductsDetails/ProductsDetails.jsx';
 import { HashLoader } from 'react-spinners';
 import MyContainer from './Components/MyContainer/MyContainer.jsx';
+import CreateAProduct from './Components/CreateAProduct/CreateAProduct.jsx';
 
 const router = createBrowserRouter([
   {
@@ -60,6 +61,12 @@ const router = createBrowserRouter([
           <ProductsDetails></ProductsDetails>
         </PrivateRoute>,
         hydrateFallbackElement:<MyContainer><HashLoader /></MyContainer>
+      },
+      {
+        path:'createAProduct',
+        element:<PrivateRoute>
+          <CreateAProduct></CreateAProduct>
+        </PrivateRoute>
       }
     ]
   },

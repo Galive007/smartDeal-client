@@ -17,6 +17,7 @@ const Navbar = () => {
             user && <>
                 <MyLink to='/myProducts'>My Products</MyLink>
                 <MyLink to='/myBids'>My Bids</MyLink>
+                <MyLink to='/createAProduct'>Create A Product</MyLink>
             </>
         }
     </div>

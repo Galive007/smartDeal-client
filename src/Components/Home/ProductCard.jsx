@@ -8,8 +8,9 @@ const ProductCard = ({product}) => {
     return (
         <div>
             <div className="rounded-2xl shadow-md border border-gray-200 overflow-hidden flex flex-col justify-between p-4">
-                <div className=" w-full h-auto md:h-[200px] lg:h-[300px]">
-                    <img src={image} alt="" />
+                <div className=" w-full h-auto md:h-[200px] lg:h-[200px] ">
+                    <img src={image} alt=""
+                    className='md:h-[200px] lg:h-[200px] xl:h-[200px] w-full'/>
                 </div>
 
                 <div className="flex flex-col gap-2 px-4 py-3">

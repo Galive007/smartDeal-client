@@ -4,11 +4,15 @@ import MyContainer from '../MyContainer/MyContainer';
 import { AuthContext } from '../../Contexts/AuthContext';
 import { toast } from 'react-toastify';
 import BidsTable from './BidsTable';
+// import axios from 'axios';
+
 
 const ProductsDetails = () => {
     const { user } = useContext(AuthContext)
+    
     // console.log(user);
     const [bids, setBids] = useState([])
+
 
 
     const product = useLoaderData()
@@ -16,6 +20,29 @@ const ProductsDetails = () => {
     // console.log(product);
     const { _id, title, category, image, price_min, price_max, created_at, seller_name, email, location, seller_contact, status, description, usage, condition } = product
     const bidModalRef = useRef(null)
+
+    // reach product bids from api
+    // useEffect(() => {
+    //     axios.get(`http://localhost:3000/products/bids/${_id}`)
+    //     .then(data=>{
+    //         console.log('After axios get: ',data.data);
+    //         setBids(data.data)
+    //     })
+
+    // }, [_id])
+    
+    useEffect(() => {
+        fetch(`http://localhost:3000/products/bids/${_id}`, {
+            headers: {
+                authorization: `bearer ${user.accessToken}`
+            }
+        })
+            .then(res => res.json())
+            .then(data => {
+                console.log('Bids for this products', data);
+                setBids(data)
+            })
+    }, [_id, user])
 
     const handleBidModal = () => {
         bidModalRef.current.showModal()
@@ -51,24 +78,16 @@ const ProductsDetails = () => {
                     toast.success('Bid successfully')
                     // console.log('After Placing Bids', data);
                     bidModalRef.current.close()
-                    newBid._id=data.insertedId
-                    const newBids=[...bids,newBid]
-                    newBids.sort((a,b)=>b.bid_price-a.bid_price)
+                    newBid._id = data.insertedId
+                    const newBids = [...bids, newBid]
+                    newBids.sort((a, b) => b.bid_price - a.bid_price)
                     setBids(newBids)
                 }
             })
 
     }
 
-    // reach product bids from api
-    useEffect(() => {
-        fetch(`http://localhost:3000/products/bids/${_id}`)
-            .then(res => res.json())
-            .then(data => {
-                console.log('Bids for this products', data);
-                setBids(data)
-            })
-    }, [_id])
+
 
 
     return (
@@ -86,7 +105,7 @@ const ProductsDetails = () => {
                 <div className="flex flex-col lg:flex-row gap-6">
                     {/* Image Section */}
                     <div className="flex-1 aspect-square flex items-center justify-center rounded-lg">
-                        <span className="text-gray-400">{image}</span>
+                        <img src={image} alt="" />
                     </div>
 
                     {/* Right Section */}

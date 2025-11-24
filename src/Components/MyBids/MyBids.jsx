@@ -2,28 +2,51 @@ import React, { use, useEffect, useState } from 'react';
 import { AuthContext } from '../../Contexts/AuthContext';
 import MyContainer from '../MyContainer/MyContainer';
 import Swal from 'sweetalert2';
+import useAxiosSecure from '../Hooks/useAxiosSecure';
 
 
 const MyBids = () => {
     const { user } = use(AuthContext)
     const [bids, setBids] = useState([])
     // console.log(user.accessToken);
+    const axiosSecure=useAxiosSecure()
     
 
-    useEffect(() => {
-        if (user?.email) {
-            fetch(`http://localhost:3000/bids?email=${user.email}`,{
-                headers:{
-                    authorization:`bearer ${user.accessToken}`
-                }
-            })
-                .then(res => res.json())
-                .then(data => {
-                    // console.log('data paichi', data);
-                    setBids(data)
-                })
-        }
-    }, [user])
+    useEffect(()=>{
+        axiosSecure.get(`/bids?email=${user.email}`)
+        .then(data=>{
+            setBids(data.data)
+        })
+    },[user,axiosSecure])
+    // useEffect(()=>{
+    //     if(user?.email){
+    //         fetch(`http://localhost:3000/bids?email=${user.email}`,{
+    //             headers:{
+    //                 authorization:`bearer ${localStorage.getItem('token')}`
+    //             }
+    //         })
+    //             .then(res => res.json())
+    //             .then(data => {
+    //                 // console.log('data paichi', data);
+    //                 setBids(data)
+    //             })
+    //     }
+    // },[user])
+    
+    // useEffect(() => {
+    //     if (user?.email) {
+    //         fetch(`http://localhost:3000/bids?email=${user.email}`,{
+    //             headers:{
+    //                 authorization:`bearer ${user.accessToken}`
+    //             }
+    //         })
+    //             .then(res => res.json())
+    //             .then(data => {
+    //                 // console.log('data paichi', data);
+    //                 setBids(data)
+    //             })
+    //     }
+    // }, [user])
 
     // Example: handle remove action
     const handleRemove = (id) => {
